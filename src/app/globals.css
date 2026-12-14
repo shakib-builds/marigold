@@ -1,0 +1,386 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Marigold tokens — taken from the Figma variables
+   (file rfJIEaSeLvhdINuOUcWzwr). Primitives first, then semantics.
+   ------------------------------------------------------------------ */
+:root {
+  /* primitives */
+  --charcoal: #1c2126;
+  --olive: #5f6754;
+  --blush: #f0e8e3;
+  --white: #ffffff;
+  --grey-600: #6e737a;
+  --grey-400: #a9adb2;
+  --grey-200: #e4e5e7;
+
+  /* surface */
+  --surface-default: var(--white);
+  --surface-accent: var(--blush);
+  --surface-inverse: var(--charcoal);
+
+  /* text */
+  --text-primary: var(--charcoal);
+  --text-secondary: var(--grey-600);
+  --text-accent: var(--olive);
+  --text-on-dark: var(--white);
+  --text-on-dark-muted: var(--grey-400);
+  --text-accent-on-dark: var(--blush);
+
+  /* action */
+  --action-primary: var(--olive);
+  --action-on-primary: var(--white);
+
+  /* border */
+  --border-default: var(--grey-200);
+  --border-strong: var(--charcoal);
+  --border-on-dark: #ffffff33;
+  --border-on-image: #ffffffbf;
+}
+
+@theme inline {
+  --color-charcoal: var(--charcoal);
+  --color-olive: var(--olive);
+  --color-blush: var(--blush);
+  --color-grey-600: var(--grey-600);
+  --color-grey-400: var(--grey-400);
+  --color-grey-200: var(--grey-200);
+
+  --color-surface: var(--surface-default);
+  --color-surface-accent: var(--surface-accent);
+  --color-surface-inverse: var(--surface-inverse);
+
+  --color-text: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-accent: var(--text-accent);
+  --color-on-dark: var(--text-on-dark);
+  --color-on-dark-muted: var(--text-on-dark-muted);
+  --color-accent-on-dark: var(--text-accent-on-dark);
+
+  --color-action: var(--action-primary);
+  --color-on-action: var(--action-on-primary);
+
+  --color-line: var(--border-default);
+  --color-line-strong: var(--border-strong);
+  --color-line-on-dark: var(--border-on-dark);
+  --color-line-on-image: var(--border-on-image);
+
+  --font-serif: var(--font-instrument-serif), "Times New Roman", serif;
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   Type styles — Figma "v4/*" text styles. Letter spacing in Figma is %
+   for the Inter Tight styles and px for the serif ones.
+   ------------------------------------------------------------------ */
+@utility t-display {
+  font-family: var(--font-serif);
+  /* Fluid between 1024px and 1440px wide; exactly the Figma size at 1440. */
+  font-size: clamp(84px, 7.778vw, 112px);
+  line-height: 0.9286;
+  letter-spacing: -3px;
+}
+@utility t-h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(66px, 6.111vw, 88px);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+@utility t-numeral {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  line-height: 72px;
+  letter-spacing: -1px;
+}
+@utility t-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(50px, 4.444vw, 64px);
+  line-height: 1.03125;
+  letter-spacing: -1.5px;
+}
+@utility t-h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 3.333vw, 48px);
+  line-height: 1.0833;
+  letter-spacing: -1px;
+}
+@utility t-h4 {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 34px;
+  letter-spacing: -0.5px;
+}
+@utility t-h5 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 30px;
+  letter-spacing: -0.3px;
+}
+@utility t-h6 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+}
+@utility t-tile-title {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 3.056vw, 44px);
+  line-height: 1.0909;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@utility t-quote {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  line-height: 50px;
+  letter-spacing: -0.5px;
+}
+@utility t-body-l {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+}
+@utility t-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+}
+@utility t-body-s {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+}
+@utility t-caption {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+@utility t-name {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+}
+@utility t-link {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+}
+@utility t-button {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+}
+@utility t-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@utility t-nav {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility t-link-caps {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* underline as Figma draws it ("from font") */
+@utility link-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+html {
+  min-width: 1024px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Figma "text-box-trim: cap / alphabetic" (hero monogram) */
+@utility trim-cap {
+  text-box: trim-both cap alphabetic;
+}
+
+/*
+ * Keyboard focus: a visible ring on every link, button and field reached with Tab.
+ * currentColor keeps it charcoal on light sections and white on dark ones and photos.
+ * :where() has no specificity, so components with their own focus style keep it.
+ */
+@layer base {
+  :where(a, button, summary, [tabindex], [role="gridcell"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/*
+ * Grey text on the blush surface: #6e737a is only 3.95:1 there. A darker grey
+ * (#5f646b, 4.9:1) meets WCAG AA for normal text. White sections keep Figma's grey.
+ */
+.bg-surface-accent {
+  --text-secondary: #5f646b;
+}
+
+/* Text links fade slightly on hover (buttons and nav have their own states). */
+@layer base {
+  a.link-underline {
+    transition: opacity 0.2s;
+  }
+  a.link-underline:hover {
+    opacity: 0.7;
+  }
+}
+
+/* Loading placeholders: a soft blush shimmer. */
+.skeleton {
+  background: linear-gradient(90deg, #f3eeea 0%, #ebe3dd 40%, #f3eeea 80%) 0 0 / 200% 100%;
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+@keyframes skeleton {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Page fade-in on navigation (app/template.tsx). */
+.page-in {
+  animation: page-in 0.35s ease-out backwards;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * Small motion, all under 0.9s and only on transform/opacity.
+ * - .hero-zoom: hero photos settle from a slight zoom on load.
+ * - .hero-rise > *: hero text rises in, one line after another.
+ * - Scroll reveal: headings (h2), cards (article) and [data-reveal] photos/numbers
+ *   fade up as they scroll into view. Pure CSS (scroll-driven animation), so no
+ *   script and nothing hidden in browsers without support; the hero (first section)
+ *   keeps its own motion.
+ * - .stagger > *: a list's items fade up one after another (Rooms after a filter change).
+ * - .pop: a picked calendar day springs into place.
+ * - .bob: the "Scroll down" arrow drifts gently.
+ */
+.hero-zoom {
+  animation: hero-zoom 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+}
+.hero-rise > * {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.hero-rise > :nth-child(1) { animation-delay: 0.15s; }
+.hero-rise > :nth-child(2) { animation-delay: 0.27s; }
+.hero-rise > :nth-child(3) { animation-delay: 0.39s; }
+.hero-rise > :nth-child(4) { animation-delay: 0.51s; }
+.hero-rise > :nth-child(5) { animation-delay: 0.63s; }
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@supports (animation-timeline: view()) {
+  :where(#top > :is(section, div):not(:first-of-type), footer) :where(h2, article:not([data-no-reveal]), [data-reveal]) {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+.stagger > * {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.stagger > :nth-child(2) { animation-delay: 0.08s; }
+.stagger > :nth-child(3) { animation-delay: 0.16s; }
+.stagger > :nth-child(4) { animation-delay: 0.24s; }
+.stagger > :nth-child(n + 5) { animation-delay: 0.32s; }
+.pop {
+  animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.fade-in {
+  animation: fade-in 0.3s ease-out backwards;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.bob {
+  animation: bob 2.2s ease-in-out 1.2s infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/*
+ * People who turn on "reduce motion" in their system settings get no smooth
+ * scrolling, page fades, image zooms or shimmer: changes happen instantly.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Printing (e.g. the legal pages): plain black text on white, no page minimum width. */
+@media print {
+  html {
+    min-width: 0;
+  }
+  body {
+    color: #000;
+  }
+  .page-in,
+  .hero-zoom,
+  .hero-rise > *,
+  .stagger > * {
+    animation: none;
+  }
+  :where(#top > :is(section, div):not(:first-of-type), footer) :where(h2, article:not([data-no-reveal]), [data-reveal]) {
+    animation: none;
+  }
+}
