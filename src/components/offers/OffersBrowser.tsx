@@ -74,7 +74,7 @@ export function OffersBrowser() {
         </section>
       )}
 
-      <section aria-label="Offers" className={`flex flex-wrap gap-x-[32px] gap-y-[72px] px-[48px] pb-[140px] pt-[24px] ${list.length ? "" : "hidden"}`}>
+      <section aria-label="Offers" className={`grid grid-cols-1 min-[900px]:grid-cols-2 gap-x-[32px] gap-y-[72px] px-[48px] pb-[140px] pt-[24px] ${list.length ? "" : "hidden"}`}>
         {list.map((o, i) => (
           <RoomCard
             key={o.slug}

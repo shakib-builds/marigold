@@ -147,7 +147,7 @@ export const wellness: Experience = {
     images: [
       { src: "/images/wellness-gallery-1.jpg", alt: "Rolled towels and candles" },
       { src: "/images/wellness-gallery-2.jpg", alt: "A guest in a robe relaxing on the terrace" },
-      { src: "/images/wellness-gallery-3.jpg", alt: "Stacked massage stones" },
+      { src: "/images/wellness-gallery-pool.jpg", alt: "The indoor pool, with tall windows onto the trees" },
     ],
   },
   plan: {

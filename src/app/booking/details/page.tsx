@@ -3,7 +3,7 @@
 import Image from "@/components/Img";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FocusEvent, type FormEvent } from "react";
+import { useEffect, useState, type FocusEvent, type FormEvent } from "react";
 import { ButtonAction } from "@/components/Button";
 import { BookingSummary } from "@/components/booking/BookingSummary";
 import { useBooking } from "@/components/booking/BookingProvider";
@@ -39,6 +39,8 @@ export default function DetailsPage() {
   const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
+  // Next keeps this page alive in the background after leaving it; clear "Saving…" so it is ready when you come back.
+  useEffect(() => () => setBusy(false), []);
   const g = booking.guest;
   const maxGuests = getRoom(booking.room)?.maxAdults ?? 2;
 
@@ -81,7 +83,7 @@ export default function DetailsPage() {
 
   return (
     <>
-      <form id="details-form" noValidate onSubmit={submit} onBlur={checkField} className="flex min-w-0 max-w-[880px] flex-1 flex-col gap-[48px]">
+      <form id="details-form" noValidate onSubmit={submit} onBlur={checkField} className="flex min-w-0 flex-1 flex-col gap-[48px]">
         <div className="flex flex-col gap-[16px]">
           <BackLink href={routes.booking.extras}>Back to extras</BackLink>
           <StepTitle lead="Who’s " accent="staying?" />
@@ -231,17 +233,17 @@ export default function DetailsPage() {
             Back to extras
           </Link>
           <ButtonAction type="submit" disabled={busy} aria-busy={busy} className="disabled:opacity-70">
-            {busy ? "Saving…" : "Continue to payment"}
+            {busy ? "Saving…" : "Continue to review"}
           </ButtonAction>
         </div>
       </form>
 
-      <aside className="sticky top-[24px] w-[clamp(320px,27.8vw,400px)] shrink-0">
+      <aside className="sticky top-[24px] flex max-h-[calc(100svh-152px)] w-[clamp(320px,27.8vw,400px)] shrink-0 flex-col">
         <BookingSummary
           booking={booking}
           action={
             <ButtonAction type="submit" form="details-form" disabled={busy} aria-busy={busy} className="w-full disabled:opacity-70">
-              {busy ? "Saving…" : "Continue to payment"}
+              {busy ? "Saving…" : "Continue to review"}
             </ButtonAction>
           }
         />

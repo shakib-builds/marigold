@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "@/components/Img";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { extraSummaryLabel, fmtShort, rates, summarise, type Booking } from "@/lib/booking";
 import { usd } from "@/lib/rooms";
 
@@ -24,15 +24,33 @@ export function BookingSummary({
   hideFreeExtras?: boolean;
 }) {
   const s = summarise(booking);
+  const list = useRef<HTMLUListElement>(null);
+  const [more, setMore] = useState(false);
+
+  // Fade the bottom of the price lines while some are scrolled out of view.
+  useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const check = () => setMore(el.scrollTop + el.clientHeight < el.scrollHeight - 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    el.addEventListener("scroll", check, { passive: true });
+    return () => {
+      ro.disconnect();
+      el.removeEventListener("scroll", check);
+    };
+  }, [s.extraLines.length]);
   const rate = rates.find((r) => r.id === booking.rate)!;
   const rateNote = s.flexible ? `${rate.id === "pool-club" ? "Pool Club stay" : "Breakfast included"} · Free cancellation` : "Room only · Non-refundable";
 
   return (
-    <div className="w-full overflow-hidden rounded-[8px] border border-line bg-surface">
-      <div className="relative h-[170px]">
+    // Fits the screen: when the stay has many extras, the price lines scroll and the total and button stay in view.
+    <div className="flex max-h-full min-h-0 w-full flex-col overflow-hidden rounded-[8px] border border-line bg-surface">
+      <div className="relative h-[170px] shrink-0 [@media(max-height:820px)]:hidden">
         <Image src={image ?? s.room.image} alt="" fill sizes="400px" className="object-cover" loading="eager" />
       </div>
-      <div className="flex flex-col gap-[18px] p-[24px]">
+      <div className="flex min-h-0 flex-col gap-[18px] p-[24px] [&>*]:shrink-0">
         <div className="flex flex-col gap-[6px] whitespace-nowrap">
           <p className="t-label text-text-secondary">Your stay</p>
           <p className="t-h4 text-text">{s.room.name}</p>
@@ -57,7 +75,12 @@ export function BookingSummary({
           {s.nights} {s.nights === 1 ? "night" : "nights"}  ·  {booking.guests} {booking.guests === 1 ? "adult" : "adults"}
         </p>
 
-        <ul className="flex w-full flex-col gap-[10px] whitespace-nowrap t-body-s">
+        <ul
+          ref={list}
+          className={`flex min-h-[64px] w-full !shrink flex-col gap-[10px] overflow-y-auto whitespace-nowrap t-body-s ${
+            more ? "[mask-image:linear-gradient(to_bottom,black_calc(100%-32px),transparent)]" : ""
+          }`}
+        >
           {s.lines.map((l) => (
             <SummaryLine key={l.label} label={l.label} value={usd(l.amount)} />
           ))}

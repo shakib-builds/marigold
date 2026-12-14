@@ -1,17 +1,15 @@
 "use client";
 
 import Image from "@/components/Img";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/Button";
-import { BookingSummary } from "@/components/booking/BookingSummary";
-import { ReviewTable } from "@/components/booking/ReviewTable";
-import { OutlineButton, SectionTitle } from "@/components/booking/ui";
 import {
   addDays,
   chosenExtras,
   findBooking,
   fmtLong,
+  fmtShort,
+  rates,
   sampleConfirmed,
   STORAGE,
   summarise,
@@ -27,9 +25,10 @@ const paidWith = (b: ConfirmedBooking) =>
       ? "Apple Pay"
       : "MobilePay";
 
-/** Figma "Booking 5 — Confirmed" (112:416). Shows ?ref=…, else the last booking, else the Figma sample. */
+/** Figma "Booking 5 — Confirmed v2" (153:634): one centred card. Shows ?ref=…, else the last booking, else the Figma sample. */
 export default function ConfirmedPage() {
   const [b, setB] = useState<ConfirmedBooking>(sampleConfirmed);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const ref = new URLSearchParams(window.location.search).get("ref") ?? sessionStorage.getItem(STORAGE.last);
@@ -41,191 +40,105 @@ export default function ConfirmedPage() {
 
   const s = summarise(b);
   const g = b.guest;
+  const rate = rates.find((r) => r.id === b.rate)!;
+  const extrasText = chosenExtras(b)
+    .map(({ extra, choice }) => (extra.qty && (choice.qty ?? 1) > 1 ? `${extra.short} for ${choice.qty}` : extra.short))
+    .join(" · ");
 
-  return (
-    <>
-      <div className="flex min-w-0 max-w-[880px] flex-1 flex-col gap-[48px]">
-        <div className="flex flex-col gap-[16px]">
-          <p className="flex items-center gap-[10px] t-label text-text-accent">
-            <span className="flex size-[24px] items-center justify-center rounded-full bg-action">
-              <Image src="/icons/check-white-small.svg" alt="" width={12} height={12} unoptimized />
-            </span>
-            Booking confirmed
-          </p>
-          <h1 className="whitespace-nowrap t-h2 text-text">
-            See you <em className="text-text-accent">soon</em>, {g.firstName}
-          </h1>
-          <p className="t-body-l text-text-secondary">
-            Your stay at Marigold House is booked and paid. We’ve sent the confirmation and receipt to {g.email}.
-          </p>
-        </div>
-
-        <div className="flex items-center justify-between rounded-[8px] bg-surface-accent px-[28px] py-[24px]">
-          <dl className="flex items-end gap-[48px] whitespace-nowrap">
-            <div className="flex flex-col gap-[6px]">
-              <dt className="t-label text-text-secondary">Booking reference</dt>
-              <dd className="t-h4 text-text">{b.ref}</dd>
-            </div>
-            <div className="flex flex-col gap-[6px]">
-              <dt className="t-label text-text-secondary">Status</dt>
-              <dd className="t-name text-text">Confirmed · Paid</dd>
-            </div>
-            <div className="flex flex-col gap-[6px]">
-              <dt className="t-label text-text-secondary">Booked on</dt>
-              <dd className="t-name text-text">{fmtLong(b.bookedOn)}</dd>
-            </div>
-          </dl>
-          <div className="flex gap-[12px]">
-            <OutlineButton onClick={() => downloadIcs(b)}>Add to calendar</OutlineButton>
-            <OutlineButton onClick={() => window.print()}>Download PDF</OutlineButton>
-          </div>
-        </div>
-
-        <div className="relative h-[400px] w-full">
-          <Image src="/images/confirmed-dusk.jpg" alt="The strait at dusk from a Marigold House room" fill sizes="880px" className="object-cover" loading="eager" />
-        </div>
-
-        <section className="flex flex-col gap-[20px]">
-          <SectionTitle
-            n="01"
-            aside={
-              <Link href={routes.findBooking} className="link-underline t-caption text-text hover:opacity-70">
-                Manage booking →
-              </Link>
-            }
-          >
-            Your booking
-          </SectionTitle>
-          <ReviewTable
-            booking={b}
-            payment={{ title: `${usd(s.total)} paid with ${paidWith(b)}`, sub: `Charged ${fmtLong(b.bookedOn)}  ·  Receipt sent to ${g.email}` }}
-          />
-        </section>
-
-        <section className="flex flex-col gap-[20px]">
-          <SectionTitle n="02">Your plans for the stay</SectionTitle>
-          <ol className="overflow-hidden rounded-[8px] border border-line">
-            {itinerary(b).map((r, i) => (
-              <li key={i} className={`flex items-start gap-[24px] px-[24px] py-[20px] ${i ? "border-t border-line" : ""}`}>
-                <p className="w-[120px] shrink-0 t-caption text-text-secondary">{r.day}</p>
-                <p className="w-[56px] shrink-0 t-name text-text-accent">{r.time}</p>
-                <div className="flex min-w-0 flex-1 flex-col gap-[4px]">
-                  <p className="t-name text-text">{r.title}</p>
-                  <p className="whitespace-pre-wrap t-caption text-text-secondary">{r.sub}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="flex flex-col gap-[20px]">
-          <SectionTitle n="03">Before you arrive</SectionTitle>
-          <div className="flex items-start gap-[24px]">
-            <ArriveCard
-              image="/images/confirmed-harbour.jpg"
-              label="Getting here"
-              title="45 minutes up the coast"
-              text="Follow Strandvejen north along the water from Copenhagen, or take the coastal train to Helsingør. Parking is free for guests."
-              link={{ label: "Get directions →", href: "https://www.google.com/maps/search/?api=1&query=Helsing%C3%B8r" }}
-            />
-            <ArriveCard
-              image="/images/confirmed-breakfast.jpg"
-              label="Breakfast"
-              title="Served on the veranda"
-              text="Every morning from 07:00 to 10:30, included in your rate. Tell us about allergies and we’ll plan around them."
-              link={{ label: "Add dietary needs →", href: `mailto:stay@marigoldhouse.dk?subject=Dietary%20needs%20${b.ref}` }}
-            />
-            <ArriveCard
-              image="/images/confirmed-pool.jpg"
-              label="Pool Club"
-              title="Yours from check-in"
-              text="The heated pool, sauna and garden terrace are open 07:00–21:00. Robes and towels are waiting in your room."
-              link={{ label: "See the Pool Club →", href: routes.wellness }}
-            />
-          </div>
-        </section>
-
-        <section className="flex flex-col gap-[20px]">
-          <SectionTitle n="04">Need to change something?</SectionTitle>
-          <div className="flex flex-col gap-[20px] rounded-[8px] bg-surface-accent p-[28px]">
-            <div className="flex flex-col gap-[6px]">
-              <p className="t-name text-text">
-                {s.flexible ? `Free cancellation until ${fmtLong(s.cancelBy)}, 15:00` : "This booking is non-refundable"}
-              </p>
-              <p className="t-body-s text-text-secondary">
-                {s.flexible ? `After that, the first night (${usd(s.firstNight)}) is charged. ` : ""}
-                You can change your dates, guests or extras online at any time, or write to us and we’ll sort it out.
-              </p>
-            </div>
-            <div className="flex gap-[12px]">
-              <Button href={routes.findBooking}>Manage booking</Button>
-              <OutlineButton href={routes.contact}>Contact the hotel</OutlineButton>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <aside className="sticky top-[24px] flex w-[clamp(320px,27.8vw,400px)] shrink-0 flex-col gap-[24px]">
-        <BookingSummary booking={b} paid={`${paidWith(b)}  ·  Taxes included`} image={b.room === "sea-view-room" ? "/images/confirmed-room.jpg" : undefined} />
-        <div className="flex flex-col gap-[12px] rounded-[8px] border border-line bg-surface p-[24px]">
-          <p className="t-label text-text-secondary">Need help?</p>
-          <p className="t-h5 text-text">We’re here around the clock</p>
-          <p className="t-body-s text-text-secondary">A special request, a question about getting here or a change of plans — just ask.</p>
-          <div className="flex flex-col gap-[4px] pt-[4px] t-body-s text-text">
-            <a href="tel:+4549000000" className="font-medium">+45 49 00 00 00</a>
-            <a href="mailto:stay@marigoldhouse.dk" className="link-underline">stay@marigoldhouse.dk</a>
-          </div>
-        </div>
-      </aside>
-    </>
-  );
-}
-
-function ArriveCard({ image, label, title, text, link }: { image: string; label: string; title: string; text: string; link: { label: string; href: string } }) {
-  return (
-    <article className="flex min-w-0 flex-1 flex-col gap-[20px]">
-      <div className="relative h-[200px] w-full">
-        <Image src={image} alt="" fill sizes="280px" className="object-cover" />
-      </div>
-      <div className="flex flex-col gap-[8px]">
-        <p className="t-label text-text-secondary">{label}</p>
-        <h3 className="t-h6 text-text">{title}</h3>
-        <p className="t-body-s text-text-secondary">{text}</p>
-        <Link href={link.href} className="link-underline t-caption text-text hover:opacity-70">{link.label}</Link>
-      </div>
-    </article>
-  );
-}
-
-function itinerary(b: ConfirmedBooking) {
-  const early = !!b.extras["early-checkin"];
-  const arrive = early ? "12:00" : "15:00";
-  const rows = [
-    {
-      date: b.checkIn,
-      time: arrive,
-      title: "Arrival and check-in",
-      sub: `Your room is ready from ${arrive}.${b.guest.requests.trim() ? " We’ve noted your request and will do our best to arrange it." : ""}`,
-    },
+  const rows: [string, string][] = [
+    ["Room", `${s.room.name} · ${rate.name}`],
+    ["Dates", `${fmtShort(b.checkIn)} – ${fmtLong(b.checkOut)} · ${s.nights} ${s.nights === 1 ? "night" : "nights"}`],
+    ["Guests", `${b.guests} ${b.guests === 1 ? "adult" : "adults"}`],
+    ["Extras", extrasText],
+    ["Paid", `${usd(s.total)} · ${paidWith(b)}`],
   ];
-  for (const { extra, choice } of chosenExtras(b)) {
-    if (extra.times && choice.date) {
-      const who = extra.per === "person" ? ` for ${choice.qty ?? 1}` : "";
-      rows.push({ date: choice.date, time: choice.time!, title: `${extra.short}${who}`, sub: extra.where ?? "" });
-    }
-  }
-  if (b.extras["airport-transfer"]) {
-    rows.push({ date: b.checkIn, time: early ? "11:00" : "14:00", title: "Airport transfer", sub: "Your driver meets you in Arrivals at Copenhagen Airport" });
-  }
-  rows.push({
-    date: b.checkOut,
-    time: "13:00",
-    title: "Late check-out",
-    sub: "Included with your booking  ·  Leave your bags at reception any time",
-  });
-  return rows
-    .sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time))
-    .map((r) => ({ ...r, day: fmtLong(r.date).slice(0, -5) }));
+
+  const copyRef = async () => {
+    try {
+      await navigator.clipboard.writeText(b.ref);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
+  };
+
+  return (
+    // Breaks out of the booking layout's padding so the blush background runs edge to edge.
+    <div className="-mx-[48px] -mb-[120px] -mt-[48px] flex flex-1 flex-col items-center gap-[24px] bg-surface-accent px-[24px] pb-[120px] pt-[80px]">
+      <article className="w-full max-w-[640px] overflow-hidden rounded-[12px] border border-line bg-surface shadow-[0_12px_40px_rgba(28,33,38,0.06)]">
+        <div className="relative h-[200px] w-full">
+          <Image src={s.room.image} alt={s.room.name} fill sizes="640px" className="object-cover" loading="eager" />
+          <span className="absolute -bottom-[36px] left-1/2 flex size-[72px] -translate-x-1/2 items-center justify-center rounded-full bg-action ring-[6px] ring-surface">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </div>
+
+        <div className="flex flex-col items-center gap-[28px] px-[48px] pb-[40px] pt-[60px] max-sm:px-[24px]">
+          <div className="flex flex-col items-center gap-[12px] text-center">
+            <p className="t-label text-text-accent">Booking confirmed</p>
+            <h1 className="t-h3 text-text">
+              See you <em className="text-text-accent">soon</em>, {g.firstName}
+            </h1>
+            <p className="max-w-[480px] t-body-s text-text-secondary">
+              Thank you, {g.firstName}. Your stay is booked and paid. We’ve sent the confirmation and receipt to {g.email}.
+            </p>
+          </div>
+
+          <div className="flex w-full items-center justify-between rounded-[8px] border border-dashed border-line-strong bg-surface-accent px-[24px] py-[18px]">
+            <div className="flex flex-col gap-[4px]">
+              <p className="t-label text-text-secondary">Booking reference</p>
+              <p className="t-h4 text-text">{b.ref}</p>
+            </div>
+            <button
+              type="button"
+              onClick={copyRef}
+              className="flex cursor-pointer items-center gap-[8px] rounded-full border border-text px-[16px] py-[10px] t-caption text-text hover:bg-surface"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M5 15V6a2 2 0 0 1 2-2h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+              <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+            </button>
+          </div>
+
+          <dl className="w-full border-b border-line">
+            {rows.map(([k, v]) => (
+              <div key={k} className="flex items-start justify-between gap-[24px] border-t border-line py-[14px]">
+                <dt className="t-caption text-text-secondary">{k}</dt>
+                <dd className={`text-right ${k === "Paid" ? "t-name" : "t-body-s"} text-text`}>{v}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <Button href={routes.home} className="w-full">Back to home</Button>
+
+          <div className="flex items-center gap-[24px] t-caption text-text">
+            <button type="button" onClick={() => downloadIcs(b)} className="flex cursor-pointer items-center gap-[8px] hover:opacity-70">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <rect x="3.5" y="5" width="17" height="15" rx="2" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+              <span className="link-underline">Add to calendar</span>
+            </button>
+            <button type="button" onClick={() => window.print()} className="flex cursor-pointer items-center gap-[8px] hover:opacity-70">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span className="link-underline">Download PDF</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <p className="max-w-[640px] text-center t-caption text-text-secondary">
+        {s.flexible ? `Free cancellation until ${fmtShort(s.cancelBy)}, 15:00.  ` : "This booking is non-refundable.  "}
+        Need to change something? Call{" "}
+        <a href="tel:+4549000000" className="text-text hover:opacity-70">+45 49 00 00 00</a>, 24 hours a day.
+      </p>
+    </div>
+  );
 }
 
 function downloadIcs(b: ConfirmedBooking) {

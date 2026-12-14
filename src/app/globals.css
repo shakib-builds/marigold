@@ -349,6 +349,60 @@ body {
 }
 
 /*
+ * Menu overlay: the charcoal sheet unrolls from the top, then the links rise in one after
+ * another and the photo settles. Closing rolls the sheet back up (MenuOverlay waits for it).
+ */
+.menu-sheet {
+  animation: menu-open 0.7s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.menu-sheet[data-state="closing"] {
+  animation: menu-close 0.5s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+@keyframes menu-open {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes menu-close {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+.menu-rise {
+  animation: menu-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.3s + var(--i, 0) * 0.06s);
+}
+@keyframes menu-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+.menu-photo {
+  animation: menu-photo 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+@keyframes menu-photo {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+.menu-sheet[data-state="closing"] :is(.menu-rise, .menu-photo) {
+  animation: menu-fade-out 0.2s ease-out both;
+}
+@keyframes menu-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/*
  * People who turn on "reduce motion" in their system settings get no smooth
  * scrolling, page fades, image zooms or shimmer: changes happen instantly.
  */

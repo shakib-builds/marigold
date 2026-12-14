@@ -147,7 +147,7 @@ async function RoomBody({ params }: { params: Promise<{ slug: string }> }) {
             {"View all rooms  →"}
           </Link>
         </div>
-        <div className="flex gap-[32px]">
+        <div className="grid grid-cols-1 min-[900px]:grid-cols-2 gap-[32px]">
           {related.map((r) => (
             <RoomCard
               key={r.slug}

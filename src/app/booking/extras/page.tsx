@@ -33,7 +33,7 @@ export default function ExtrasPage() {
 
   return (
     <>
-      <div className="flex min-w-0 max-w-[880px] flex-1 flex-col gap-[40px]">
+      <div className="flex min-w-0 flex-1 flex-col gap-[40px]">
         <div className="flex flex-col gap-[16px]">
           <BackLink href={`${routes.room(booking.room)}#stay-planner`}>Back to room</BackLink>
           <StepTitle lead="Make it " accent="yours" />
@@ -45,7 +45,7 @@ export default function ExtrasPage() {
         {extraGroups.map((g) => (
           <section key={g} aria-label={g} className="flex flex-col gap-[16px]">
             <h2 className="t-label text-text-secondary">{g}</h2>
-            <div className="flex flex-wrap items-start gap-[16px]">
+            <div className="grid grid-cols-1 items-stretch min-[1024px]:grid-cols-2 gap-[16px]">
               {extras
                 .filter((e) => e.group === g)
                 .map((e) => (
@@ -61,7 +61,7 @@ export default function ExtrasPage() {
         </Link>
       </div>
 
-      <aside className="sticky top-[24px] w-[clamp(320px,27.8vw,400px)] shrink-0">
+      <aside className="sticky top-[24px] flex max-h-[calc(100svh-152px)] w-[clamp(320px,27.8vw,400px)] shrink-0 flex-col">
         <BookingSummary booking={booking} action={<Button href={routes.booking.details} className="w-full">Continue to your details</Button>} />
       </aside>
     </>
@@ -77,7 +77,7 @@ function ExtraCard({ extra: e, booking, onChange }: { extra: Extra; booking: Boo
 
   return (
     <article
-      className={`flex w-[432px] flex-col gap-[14px] rounded-[8px] p-[20px] ${
+      className={`flex h-full w-full flex-col gap-[14px] rounded-[8px] p-[20px] ${
         selected ? "border-[1.5px] border-action bg-surface-accent" : "border border-line"
       }`}
     >
@@ -91,7 +91,7 @@ function ExtraCard({ extra: e, booking, onChange }: { extra: Extra; booking: Boo
         <h3 className="t-name text-text">{e.name}</h3>
         <p className="t-caption text-text-secondary">{e.desc}</p>
       </div>
-      <div className="flex items-center justify-between border-t border-line pt-[12px]">
+      <div className="mt-auto flex items-center justify-between border-t border-line pt-[12px]">
         {!selected ? (
           <>
             <p className="t-caption text-text-secondary">Choose date at next step</p>

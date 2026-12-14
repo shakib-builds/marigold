@@ -7,6 +7,7 @@ export const routes = {
     extras: "/booking/extras",
     details: "/booking/details",
     review: "/booking/review",
+    payment: "/booking/payment",
     confirmed: "/booking/confirmed",
   },
   findBooking: "/find-my-booking",

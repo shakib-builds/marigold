@@ -73,7 +73,7 @@ export function RoomsBrowser() {
 
       <section className="flex flex-col px-[48px] pb-[140px] pt-[20px]">
         {/* Re-mounts on each filter/sort change so the cards fade up one after another. */}
-        <div key={`${filter}-${desc}`} className={`flex flex-wrap gap-x-[32px] gap-y-[88px] ${touched ? "stagger" : ""}`}>
+        <div key={`${filter}-${desc}`} className={`grid grid-cols-1 min-[900px]:grid-cols-2 gap-x-[32px] gap-y-[88px] ${touched ? "stagger" : ""}`}>
           {shown.map((r, i) => (
             <RoomCard
               key={r.slug}
@@ -86,7 +86,7 @@ export function RoomsBrowser() {
               href={routes.room(r.slug)}
               bookHref={`${routes.room(r.slug)}#stay-planner`}
               // The first row's photos fit the screen below the page heading (320–440px).
-              imageHeight="clamp(320px, calc(100svh - 368px), 440px)"
+              imageHeight="clamp(320px, min(calc(100svh - 368px), 30.5vw), 640px)"
             />
           ))}
         </div>

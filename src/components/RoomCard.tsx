@@ -11,7 +11,7 @@ export type RoomCardProps = {
   image: string;
   href: string;
   bookHref: string;
-  /** Card width; Figma component is 656. */
+  /** Fixed card width in px. Leave out to fill the grid column (Figma component is 656 at 1440). */
   width?: number;
   /** Photo height: a number of px, or any CSS height such as a clamp(). */
   imageHeight?: number | string;
@@ -33,8 +33,8 @@ export function RoomCard({
   image,
   href,
   bookHref,
-  width = 656,
-  imageHeight = 440,
+  width,
+  imageHeight = "clamp(320px, 30.5vw, 640px)",
   eager = false,
   priceLead = "from",
   priceUnit = "/ night",
@@ -42,9 +42,9 @@ export function RoomCard({
   bookLabel = "Check availability",
 }: RoomCardProps) {
   return (
-    <article className="flex flex-col" style={{ width }}>
+    <article className="flex min-w-0 flex-col" style={{ width: width ?? "100%" }}>
       <Link href={href} className="group relative block w-full overflow-hidden" style={{ height: imageHeight }}>
-        <Image src={image} alt={name} fill sizes={`${width}px`} loading={eager ? "eager" : "lazy"} className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+        <Image src={image} alt={name} fill sizes={width ? `${width}px` : "(min-width: 900px) 50vw, 100vw"} loading={eager ? "eager" : "lazy"} className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
         <span className="absolute left-[20px] top-[20px] rounded-full bg-surface px-[12px] py-[7px] t-label text-text">
           {tag}
         </span>

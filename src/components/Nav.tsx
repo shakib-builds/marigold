@@ -54,7 +54,6 @@ export function Nav({ variant = "light" }: NavProps) {
         >
           Menu
         </button>
-        {!dark && <span className="max-xl:hidden">EN</span>}
         <NavLink href={routes.rooms}>Rooms &amp; Suites</NavLink>
         {/* Below 1280px wide, Wellness and Meetings move to the Menu so nothing overlaps the monogram. */}
         <NavLink href={routes.wellness} className="max-xl:hidden">
