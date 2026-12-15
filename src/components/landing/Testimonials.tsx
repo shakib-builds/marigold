@@ -46,21 +46,22 @@ export function TestimonialCarousel() {
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <div className="flex w-full items-start justify-between border-t border-line-on-dark pt-[64px]">
+    <div className="flex w-full items-start justify-between border-t border-line-on-dark pt-[64px] max-lg:flex-col max-lg:gap-[36px] max-lg:pt-[40px]">
       <figure className="flex min-w-0 flex-col gap-[40px]" aria-live="polite">
-        <blockquote className="t-quote h-[150px] max-w-[920px] text-on-dark">{q.text}</blockquote>
+        {/* Below 1024px the quote wraps more; a minimum height keeps the controls from jumping between quotes. */}
+        <blockquote className="t-quote h-[150px] max-w-[920px] text-on-dark max-lg:h-auto max-lg:min-h-[160px] max-sm:min-h-[172px]">{q.text}</blockquote>
         <figcaption className="flex items-center gap-[14px]">
           <span className="relative flex size-[44px] items-center justify-center overflow-hidden rounded-full bg-[#2c3238] t-caption text-on-dark">
             {q.avatar ? <Image src={q.avatar} alt="" fill sizes="44px" className="object-cover" /> : q.initials}
           </span>
           <span className="flex flex-col gap-[2px]">
             <span className="t-name text-on-dark">{q.name}</span>
-            <span className="t-caption whitespace-pre text-on-dark-muted">{q.meta}</span>
+            <span className="t-caption whitespace-pre text-on-dark-muted max-sm:whitespace-normal">{q.meta}</span>
           </span>
         </figcaption>
       </figure>
 
-      <div className="flex shrink-0 flex-col items-end gap-[20px]">
+      <div className="flex shrink-0 flex-col items-end gap-[20px] max-lg:w-full max-lg:flex-row-reverse max-lg:items-center max-lg:justify-between">
         <p className="t-label text-on-dark-muted">
           {pad(i + 1)} / {pad(quotes.length)}
         </p>

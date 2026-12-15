@@ -29,7 +29,7 @@ export function NewsletterForm() {
           e.preventDefault();
           setState(EMAIL.test(email.trim()) ? "done" : "error");
         }}
-        className={`flex h-[50px] w-[440px] items-center justify-between gap-[16px] border-b pb-[14px] pt-[16px] ${
+        className={`flex h-[50px] w-[440px] max-w-full items-center justify-between gap-[16px] border-b pb-[14px] pt-[16px] ${
           state === "error" ? "border-[#b3261e]" : "border-line-strong"
         }`}
       >

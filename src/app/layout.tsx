@@ -22,8 +22,8 @@ const interTight = localFont({
 const description = "A boutique hotel on the Øresund in Helsingør, Denmark. Rooms & suites, wellness, dining and meetings.";
 
 export const metadata: Metadata = {
-  // Absolute URLs for share previews. Set NEXT_PUBLIC_SITE_URL to the live address when deployed.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3010"),
+  // Absolute URLs for share previews. Set NEXT_PUBLIC_SITE_URL to use another address (e.g. a custom domain).
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://marigold.hotel-dhaka.workers.dev"),
   title: "Marigold House — Quiet rooms by the sea",
   description,
   openGraph: {

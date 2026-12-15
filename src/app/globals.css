@@ -79,30 +79,49 @@
   font-size: clamp(84px, 7.778vw, 112px);
   line-height: 0.9286;
   letter-spacing: -3px;
+  @media (width < 1024px) {
+    font-size: clamp(52px, 8.2vw, 84px);
+    letter-spacing: -1.5px;
+  }
 }
 @utility t-h1 {
   font-family: var(--font-serif);
   font-size: clamp(66px, 6.111vw, 88px);
   line-height: 1;
   letter-spacing: -2px;
+  @media (width < 1024px) {
+    font-size: clamp(44px, 6.4vw, 66px);
+    letter-spacing: -1px;
+  }
 }
 @utility t-numeral {
   font-family: var(--font-serif);
   font-size: 72px;
   line-height: 72px;
   letter-spacing: -1px;
+  @media (width < 640px) {
+    font-size: 56px;
+    line-height: 56px;
+  }
 }
 @utility t-h2 {
   font-family: var(--font-serif);
   font-size: clamp(50px, 4.444vw, 64px);
   line-height: 1.03125;
   letter-spacing: -1.5px;
+  @media (width < 1024px) {
+    font-size: clamp(38px, 5vw, 50px);
+    letter-spacing: -1px;
+  }
 }
 @utility t-h3 {
   font-family: var(--font-serif);
   font-size: clamp(40px, 3.333vw, 48px);
   line-height: 1.0833;
   letter-spacing: -1px;
+  @media (width < 1024px) {
+    font-size: clamp(34px, 4vw, 40px);
+  }
 }
 @utility t-h4 {
   font-family: var(--font-serif);
@@ -128,12 +147,23 @@
   line-height: 1.0909;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  @media (width < 1024px) {
+    font-size: clamp(26px, 3.6vw, 34px);
+  }
 }
 @utility t-quote {
   font-family: var(--font-serif);
   font-size: 40px;
   line-height: 50px;
   letter-spacing: -0.5px;
+  @media (width < 1024px) {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  @media (width < 640px) {
+    font-size: 26px;
+    line-height: 34px;
+  }
 }
 @utility t-body-l {
   font-family: var(--font-sans);
@@ -206,8 +236,15 @@
 }
 
 html {
-  min-width: 1024px;
   scroll-behavior: smooth;
+}
+/*
+ * Pages are laid out for 1024px and up. A page that also has tablet and phone layouts
+ * marks its root with data-responsive; every other page keeps the 1024px minimum width
+ * (and scrolls sideways on small screens) until it gets its own small-screen layout.
+ */
+html:not(:has([data-responsive])) {
+  min-width: 1024px;
 }
 
 body {

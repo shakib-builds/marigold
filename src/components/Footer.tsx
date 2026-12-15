@@ -5,6 +5,7 @@ import { routes } from "@/lib/routes";
 /**
  * Figma "07 — Footer" (49:209). Blush, 80/48/40 padding.
  * Links to dropped pages (Gift cards, Celebrations, Journal, Careers) are left out.
+ * Below 1024px wide the newsletter and link columns stack, then the contact rows.
  */
 const columns = [
   {
@@ -34,21 +35,21 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="flex flex-col print:hidden gap-[44px] bg-surface-accent px-[48px] pb-[40px] pt-[80px]">
-      <div className="flex items-start justify-between">
-        <div className="flex flex-col gap-[20px]">
+    <footer className="flex flex-col print:hidden gap-[44px] bg-surface-accent px-[48px] pb-[40px] pt-[80px] max-lg:px-[32px] max-lg:pt-[64px] max-sm:gap-[36px] max-sm:px-[20px] max-sm:pt-[56px]">
+      <div className="flex items-start justify-between max-lg:flex-col max-lg:gap-[48px]">
+        <div className="flex flex-col gap-[20px] max-lg:w-full">
           <h2 className="t-h3 text-text">
             Letters from
             <br />
             <em className="italic">the coast</em>
           </h2>
-          <p className="t-body w-[420px] text-text-secondary">
+          <p className="t-body w-[420px] text-text-secondary max-sm:w-auto">
             Seasonal offers and quiet news from the hotel, a few times a year.
           </p>
           <NewsletterForm />
         </div>
 
-        <div className="flex items-start gap-[96px]">
+        <div className="flex items-start gap-[96px] max-lg:gap-[64px] max-sm:grid max-sm:w-full max-sm:grid-cols-2 max-sm:gap-x-[24px] max-sm:gap-y-[36px]">
           {columns.map((col) => (
             <div key={col.title} className="flex flex-col gap-[14px]">
               <p className="t-label text-text-secondary">{col.title}</p>
@@ -65,7 +66,7 @@ export function Footer() {
 
       <div className="flex flex-col gap-[28px]">
         <div className="h-px w-full bg-line" />
-        <div className="flex items-start justify-between t-body-s text-text">
+        <div className="flex items-start justify-between t-body-s text-text max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-[24px] max-lg:gap-y-[12px] max-sm:grid-cols-1">
           <p>Strandvej 12, 3000 Helsingør, Denmark</p>
           <a href="tel:+4549000000">+45 49 00 00 00</a>
           <a href="mailto:stay@marigoldhouse.dk">stay@marigoldhouse.dk</a>
@@ -77,7 +78,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="flex items-start justify-between leading-[20px]">
+      <div className="flex items-start justify-between leading-[20px] max-lg:flex-wrap max-lg:gap-x-[24px] max-lg:gap-y-[12px] max-sm:flex-col">
         <p className="t-caption text-text-secondary">© 2026 Marigold House. All rights reserved.</p>
         <p className="flex gap-[16px] t-caption text-text-secondary">
           <Link href={`${routes.legal}#privacy`}>Privacy</Link>

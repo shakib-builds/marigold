@@ -1,15 +1,19 @@
 import Image from "@/components/Img";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { TestimonialCarousel } from "@/components/landing/Testimonials";
 import { routes } from "@/lib/routes";
 
-/** Figma "Landing Page — v4 · Option D" (49:19), 1440 × 7386. */
+/**
+ * Figma "Landing Page — v4 · Option D" (49:19), 1440 × 7386.
+ * Responsive: desktop (1024px+) follows Figma; below that, tablet (max-lg) and phone (max-sm) layouts.
+ */
 export default function Home() {
   return (
-    <div id="top">
+    <div id="top" data-responsive>
       <Hero />
       <Intro />
       <RoomsAndSuites />
@@ -41,7 +45,7 @@ function Hero() {
         <Nav variant="dark" />
       </div>
 
-      <div className="hero-rise absolute inset-x-[48px] bottom-[clamp(96px,16.2svh,136px)] flex flex-col items-center gap-[24px] text-on-dark">
+      <div className="hero-rise absolute inset-x-[48px] bottom-[clamp(96px,16.2svh,136px)] flex flex-col items-center gap-[24px] text-on-dark max-lg:inset-x-[32px] max-sm:inset-x-[20px]">
         <div className="flex flex-col items-center gap-[16px]">
           <p className="trim-cap font-serif text-[clamp(96px,19svh,160px)] leading-[1.1]">M</p>
           <div className="flex flex-col items-center gap-[8px]">
@@ -51,10 +55,12 @@ function Hero() {
             <div className="h-px w-[120px] bg-line-on-image" />
           </div>
         </div>
-        <div className="flex w-full items-center gap-[21px]">
-          <div className="h-px flex-1 bg-line-on-image" />
-          <h1 className="font-serif text-[52px] italic leading-[52px]">Quiet rooms by the sea</h1>
-          <div className="h-px flex-1 bg-line-on-image" />
+        <div className="flex w-full items-center gap-[21px] max-sm:gap-[12px]">
+          <div className="h-px min-w-[16px] flex-1 bg-line-on-image" />
+          <h1 className="text-balance text-center font-serif text-[52px] italic leading-[52px] max-lg:text-[44px] max-lg:leading-[48px] max-sm:text-[34px] max-sm:leading-[38px]">
+            Quiet rooms by the sea
+          </h1>
+          <div className="h-px min-w-[16px] flex-1 bg-line-on-image" />
         </div>
       </div>
 
@@ -72,8 +78,8 @@ function Hero() {
 /* 02 — Intro (49:56) · 1080 tall */
 function Intro() {
   return (
-    <section id="intro" className="flex h-[1080px] flex-col items-center overflow-hidden pt-[80px]">
-      <div className="flex flex-col items-center gap-[24px] pb-[64px]">
+    <section id="intro" className="flex h-[1080px] flex-col items-center overflow-hidden pt-[80px] max-lg:h-auto max-lg:pt-[72px] max-sm:pt-[56px]">
+      <div className="flex flex-col items-center gap-[24px] pb-[64px] max-lg:px-[32px] max-sm:px-[20px] max-sm:pb-[48px]">
         <div className="flex flex-col items-center gap-[16px]">
           <Image src="/icons/sun-over-waves.svg" alt="" width={64} height={32} />
           <h2 className="t-h1 text-center text-text">
@@ -83,21 +89,22 @@ function Intro() {
           </h2>
         </div>
         <div className="flex flex-col gap-[16px] text-center t-body-l text-text-secondary">
-          <p className="w-[680px]">
+          <p className="w-[680px] max-lg:w-full max-lg:max-w-[600px]">
             Marigold House has stood on the edge of the Øresund since 1902. We kept the long verandas, the quiet
             gardens and the view, and built everything else around rest.
           </p>
-          <p className="w-[680px]">
+          <p className="w-[680px] max-lg:w-full max-lg:max-w-[600px]">
             From light-filled rooms to slow breakfasts and evening swims, every detail is designed to help you
             slow down and stay a little longer.
           </p>
         </div>
       </div>
-      <div className="relative h-[560px] w-full shrink-0 overflow-hidden">
-        <div className="absolute left-0 top-0 h-[640px] w-1/2">
-          <Image src="/images/intro-balcony.jpg" alt="A guest resting on a balcony above the sea" fill sizes="50vw" className="object-cover" />
+      <div className="relative h-[560px] w-full shrink-0 overflow-hidden max-lg:h-[clamp(280px,56vw,480px)]">
+        {/* Below 1024px the photos fill the strip (centred crop); phones show only the first. */}
+        <div className="absolute left-0 top-0 h-[640px] w-1/2 max-lg:h-full max-sm:w-full">
+          <Image src="/images/intro-balcony.jpg" alt="A guest resting on a balcony above the sea" fill sizes="(max-width: 639px) 100vw, 50vw" className="object-cover" />
         </div>
-        <div className="absolute left-1/2 top-0 h-[640px] w-1/2">
+        <div className="absolute left-1/2 top-0 h-[640px] w-1/2 max-lg:h-full max-sm:hidden">
           <Image src="/images/intro-sea-from-room.jpg" alt="The sea seen from a terrace table" fill sizes="50vw" className="object-cover" />
         </div>
       </div>
@@ -117,9 +124,11 @@ function Tile({ t }: { t: (typeof tiles)[number] }) {
   return (
     <Link
       href={t.href}
-      className={`group relative h-[520px] overflow-hidden ${t.fixed ? "w-[776px] shrink-0" : "min-w-px flex-1"}`}
+      className={`group relative h-[520px] overflow-hidden max-lg:h-[420px] max-md:h-[clamp(280px,84vw,420px)] max-md:flex-none ${
+        t.fixed ? "w-[776px] shrink-0 max-lg:w-auto max-lg:min-w-px max-lg:flex-1 max-lg:shrink" : "min-w-px flex-1"
+      }`}
     >
-      <Image src={t.img} alt={t.title} fill sizes={t.fixed ? "776px" : "548px"} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+      <Image src={t.img} alt={t.title} fill sizes={t.fixed ? "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 776px" : "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 548px"} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#00000014] via-[#00000038] via-50% to-[#00000099]" />
       <div
         className="absolute bottom-[24px] left-1/2 flex w-[calc(100%-32px)] -translate-x-1/2 flex-col items-center"
@@ -137,8 +146,8 @@ function Tile({ t }: { t: (typeof tiles)[number] }) {
 
 function RoomsAndSuites() {
   return (
-    <section className="flex h-[1524px] flex-col gap-[56px] bg-surface-inverse py-[140px]">
-      <div className="flex items-end justify-between px-[48px]">
+    <section className="flex h-[1524px] flex-col gap-[56px] bg-surface-inverse py-[140px] max-lg:h-auto max-lg:gap-[40px] max-lg:py-[88px] max-sm:py-[64px]">
+      <div className="flex items-end justify-between px-[48px] max-lg:px-[32px] max-sm:flex-col max-sm:items-start max-sm:gap-[24px] max-sm:px-[20px]">
         <div className="flex flex-col gap-[20px]">
           <p className="t-label text-text-secondary">(01) Rooms &amp; Suites</p>
           <h2 className="t-h1 text-on-dark">Find your room</h2>
@@ -147,12 +156,12 @@ function RoomsAndSuites() {
           View all rooms →
         </Link>
       </div>
-      <div className="flex flex-col gap-[24px] px-[48px]">
-        <div className="flex gap-[20px]">
+      <div className="flex flex-col gap-[24px] px-[48px] max-lg:gap-[16px] max-lg:px-[32px] max-sm:px-[20px]">
+        <div className="flex gap-[20px] max-lg:gap-[16px] max-md:flex-col">
           <Tile t={tiles[0]} />
           <Tile t={tiles[1]} />
         </div>
-        <div className="flex gap-[24px]">
+        <div className="flex gap-[24px] max-lg:gap-[16px] max-md:flex-col">
           <Tile t={tiles[2]} />
           <Tile t={tiles[3]} />
         </div>
@@ -220,20 +229,27 @@ const panels: Panel[] = [
   },
 ];
 
+/*
+ * Desktop: image and text side by side, 640 tall. Below 1024px: image on top, text below,
+ * and the small inset photo centred, overlapping the bottom edge as on desktop.
+ */
 function ExperiencePanel({ p }: { p: Panel }) {
+  const centred = p.insetPos.left === "center";
   const image = (
-    <div className="relative h-full w-1/2 shrink-0 overflow-hidden">
-      <Image src={p.img} alt="" fill sizes="50vw" className="object-cover" />
+    <div className="relative h-full w-1/2 shrink-0 overflow-hidden max-lg:h-[clamp(320px,72vw,560px)] max-lg:w-full">
+      <Image src={p.img} alt="" fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
       <div
-        className={`absolute h-[360px] w-[288px] shadow-[0px_16px_40px_0px_#0000002e] ${p.insetPos.left === "center" ? "left-1/2 -translate-x-1/2" : ""}`}
-        style={{ top: p.insetPos.top, ...(p.insetPos.left !== "center" ? { left: p.insetPos.left } : {}) }}
+        className={`absolute h-[360px] w-[288px] shadow-[0px_16px_40px_0px_#0000002e] lg:top-(--inset-top) max-lg:bottom-[-14%] max-lg:left-1/2 max-lg:aspect-[4/5] max-lg:h-auto max-lg:w-[38%] max-lg:max-w-[240px] max-lg:-translate-x-1/2 ${
+          centred ? "lg:left-1/2 lg:-translate-x-1/2" : "lg:left-(--inset-left)"
+        }`}
+        style={{ "--inset-top": `${p.insetPos.top}px`, "--inset-left": centred ? undefined : `${p.insetPos.left}px` } as CSSProperties}
       >
-        <Image src={p.inset} alt="" fill sizes="288px" className="object-cover" />
+        <Image src={p.inset} alt="" fill sizes="(max-width: 1023px) 38vw, 288px" className="object-cover" />
       </div>
     </div>
   );
   const text = (
-    <div className="flex h-full min-w-px flex-1 flex-col justify-center gap-[24px] bg-surface py-[120px] pl-[120px] pr-[72px]">
+    <div className="flex h-full min-w-px flex-1 flex-col justify-center gap-[24px] bg-surface py-[120px] pl-[120px] pr-[72px] max-lg:h-auto max-lg:px-[48px] max-lg:py-[72px] max-sm:px-[20px] max-sm:py-[56px]">
       <div className="flex flex-col gap-[16px]">
         <p className="t-label text-text-accent">{p.label}</p>
         <h2 className="t-h2 text-text">
@@ -253,18 +269,9 @@ function ExperiencePanel({ p }: { p: Panel }) {
     </div>
   );
   return (
-    <div className="flex h-[640px] w-full overflow-hidden">
-      {p.imageSide === "left" ? (
-        <>
-          {image}
-          {text}
-        </>
-      ) : (
-        <>
-          {text}
-          {image}
-        </>
-      )}
+    <div className={`flex h-[640px] w-full overflow-hidden max-lg:h-auto max-lg:flex-col ${p.imageSide === "right" ? "lg:flex-row-reverse" : ""}`}>
+      {image}
+      {text}
     </div>
   );
 }
@@ -282,8 +289,8 @@ function Experiences() {
 /* 05 — Guest Testimonials (49:162) */
 function Testimonials() {
   return (
-    <section className="flex h-[795px] flex-col gap-[44px] bg-surface-inverse px-[48px] py-[120px]">
-      <div className="flex items-end justify-between">
+    <section className="flex h-[795px] flex-col gap-[44px] bg-surface-inverse px-[48px] py-[120px] max-lg:h-auto max-lg:px-[32px] max-lg:py-[88px] max-sm:gap-[36px] max-sm:px-[20px] max-sm:py-[64px]">
+      <div className="flex items-end justify-between max-md:flex-col max-md:items-start max-md:gap-[32px]">
         <div className="flex flex-col gap-[20px]">
           <p className="t-label text-on-dark-muted">(02) Guest words</p>
           <h2 className="t-h1 text-on-dark">
@@ -316,8 +323,8 @@ function Testimonials() {
 /* 06 — Booking CTA (49:200) · 700 tall, content bottom-aligned */
 function BookingCta() {
   return (
-    <section className="relative flex h-[700px] flex-col items-center justify-end gap-[28px] overflow-hidden px-[48px] py-[96px]">
-      <Image src="/images/cta-terrace.jpg" alt="" fill sizes="1440px" className="object-cover" />
+    <section className="relative flex h-[700px] flex-col items-center justify-end gap-[28px] overflow-hidden px-[48px] py-[96px] max-lg:h-[600px] max-lg:px-[32px] max-sm:h-[560px] max-sm:gap-[20px] max-sm:px-[20px] max-sm:py-[64px]">
+      <Image src="/images/cta-terrace.jpg" alt="" fill sizes="100vw" className="object-cover" />
       <div
         className="absolute inset-0"
         style={{
@@ -331,10 +338,10 @@ function BookingCta() {
         <br />
         <em className="italic text-accent-on-dark">is waiting</em>
       </h2>
-      <p className="relative w-[600px] text-center t-body-l text-on-dark-muted">
+      <p className="relative w-[600px] max-w-full text-center t-body-l text-on-dark-muted">
         Book direct for our best rate, a late check-out and breakfast on the house.
       </p>
-      <div className="relative pt-[32px]">
+      <div className="relative pt-[32px] max-sm:pt-[16px]">
         <Button href={routes.rooms}>Book Now</Button>
       </div>
     </section>
